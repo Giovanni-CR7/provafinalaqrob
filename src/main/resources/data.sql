@@ -1,0 +1,1 @@
+INSERT INTO tb_users (nome, cpf, papel) VALUES ('admin monstro', '11122233344', 'ADMIN');

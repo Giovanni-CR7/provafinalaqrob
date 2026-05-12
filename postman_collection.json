@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "pf",
+    "description": "testes da api feita na pf",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. criar evento (Bloqueio do Proxy - 403)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"festa do romario\",\r\n  \"data\": \"2026-12-20T20:00:00\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/eventos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "eventos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. criar evento (Sucesso Proxy - 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-USER-ID",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"festa do ronaldo\",\r\n  \"data\": \"2026-12-20T20:00:00\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/eventos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "eventos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. criar user (Erro Validação CPF - 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-USER-ID",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"giovanni vilella\",\r\n  \"cpf\": \"\",\r\n  \"papel\": \"USER\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/usuarios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "usuarios"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. associar usuário ao evento",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-USER-ID",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/eventos/1/usuarios/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "eventos",
+            "1",
+            "usuarios",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. listar todos eventos (Público - 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/eventos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "eventos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. criar user (Sucesso Proxy - 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-USER-ID",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"giovanni vilella\",\r\n  \"cpf\": \"12345678900\",\r\n  \"papel\": \"USER\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/usuarios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "usuarios"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. listar todos usuários (Público - 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/usuarios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "usuarios"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. buscar evento por ID (Público - 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/eventos/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "eventos",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. buscar usuário por ID (Público - 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/usuarios/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "usuarios",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. deletar evento (Sucesso Proxy - 204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-USER-ID",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/eventos/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "eventos",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. deletar usuário (Sucesso Proxy - 204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-USER-ID",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/usuarios/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "usuarios",
+            "2"
+          ]
+        }
+      }
+    }
+  ]
+}
